@@ -49,7 +49,7 @@ See the [backend README](https://github.com/AriesMaster/BrightSmileDentalBackEnd
 
 ## Run locally
 
-Install a Node.js version supported by Angular 21.2 and npm. Run the frontend commands from the nested workspace that contains `angular.json` and `package-lock.json`.
+Install a Node.js version supported by Angular 21.2 and npm. The repository root is documentation only; install dependencies in the nested application workspace, not at the root. Run the frontend commands from the nested workspace that contains `angular.json` and `package-lock.json`.
 
 ```bash
 git clone https://github.com/AriesMaster/BrightSmileDentalFrontEnd.git
@@ -77,7 +77,8 @@ Open http://localhost:4200. Use `npm run build` for a production build and `npm 
 - [x] Deploy the frontend and backend and connect them in production.
 - [ ] Add project screenshots and an accurate feature walkthrough.
 - [ ] Expand automated component/service coverage and browser end-to-end tests.
-- [ ] Add GitHub Actions build/test checks and deployment gates.
+- [x] Add GitHub Actions build/test checks.
+- [ ] Verify deployment gates and browser smoke tests.
 
 ## Related repositories
 

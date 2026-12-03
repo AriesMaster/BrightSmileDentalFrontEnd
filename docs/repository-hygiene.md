@@ -7,3 +7,7 @@ No dependency upgrades, runtime code or deployment configuration changes. Existi
 ## Authentication stylesheet ownership
 
 Moved the existing login/shared SCSS verbatim into shared/styles/_auth.scss. Both login and registration import the same shared module directly; registration no longer depends on another feature's stylesheet. The original emitted rules and override order are retained by construction. This first step deliberately retains the full legacy shared bundle (including login-specific selectors); pruning and splitting selectors requires browser visual regression testing. No visual redesign intended.
+
+## Release smoke-test fix
+
+Read-only checks of the matching Netlify preview returned HTTP 200 for the homepage but HTTP 404 for direct /login navigation. Added the non-forced SPA fallback in public/_redirects, which Angular copies into the browser output using its existing public asset glob. Static files retain precedence. No API URL or CORS changes. Verify direct navigation and refresh on the new matching preview before merge; preview API CORS remains open.

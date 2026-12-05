@@ -1,7 +1,6 @@
 
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { TypewriterComponent } from '../motion/typewriter';
 import { MotionPointerDirective } from '../motion/motion-pointer';
 
 import { MatButtonModule } from '@angular/material/button';
@@ -29,7 +28,6 @@ import { MatCardModule } from '@angular/material/card';
 
   imports: [
     RouterLink,
-    TypewriterComponent,
     MotionPointerDirective,
     MatButtonModule,
     MatCardModule

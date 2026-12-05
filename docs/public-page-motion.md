@@ -18,3 +18,7 @@ The three main headlines now use a reusable Angular TypeScript typewriter compon
 ## Timing and initial-load correction
 
 Owner preview feedback: 43ms typing felt rushed, and navbar/footer appeared before the homepage. Character spacing is now 90ms with a 90ms inter-word pause and 300ms start delay (roughly 3.6 seconds for the Home heading). Removed competing heading and route fades; supporting copy and CTAs remain immediately readable. Home is eagerly loaded; remaining routes remain lazy. The shell reserves the viewport and suppresses header/footer visibility until first router activation. Added a shell state regression and updated typewriter timing regression. Verify fresh-load appearance and typing on the updated preview before merge.
+
+## Owner review: remove typed headlines
+
+The owner rejected the typewriter treatment. The original static semantic H1 headings have been restored across Home, Services and About, and the unused typewriter component and its tests removed. Keep the existing geometric animation, scroll reveals, pointer depth and initial route shell correction. No new headline entrance effect or route fade. Preview and CI checks remain required.

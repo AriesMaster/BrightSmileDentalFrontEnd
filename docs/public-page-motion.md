@@ -10,3 +10,7 @@ Scope: Home, Services and About only. Existing navigation, wording, booking, aut
 - Emulate prefers-reduced-motion: reduce: all new movement disabled. Keyboard: tab to CTAs; motion must not hide focus.
 - Verify static fallback in browsers without view timelines.
 - No production merge until preview/CI review. No claim of visual verification until actual browser checks.
+
+## Second motion pass
+
+The three main headlines now use a reusable Angular TypeScript typewriter component, which computes per-character delays and preserves word wrapping and layout. Full heading names are available to assistive technology from the start. CSS handles the finite reveal and caret; reduced-motion mode renders the complete headline immediately. A reusable opt-in pointer directive updates bounded tilt/offset CSS variables via requestAnimationFrame outside Angular, removes listeners and cancels frames on destruction, and ignores touch/reduced-motion input. Added route-entry fades, refined public navigation underline and aria-current semantics, pointer-responsive homepage rings and 3D card depth. No real cross-route exit transition or backend changes. Unit tests cover headline segmentation, accent and character delays. Verify preview playback, keyboard navigation, mobile wrapping, no horizontal overflow and reduced-motion before merging.

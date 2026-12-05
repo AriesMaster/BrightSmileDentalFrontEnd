@@ -498,3 +498,10 @@
   }
 
 }
+
+/* Preserve the existing active indicator; refine public navigation motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .nav-links .public-motion-link::after {
+    transition: transform 340ms cubic-bezier(.16, 1, .3, 1);
+  }
+}

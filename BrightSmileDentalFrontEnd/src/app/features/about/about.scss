@@ -1,3 +1,5 @@
+@use "../public-motion" as motion;
+
 :host {
   display: block;
 }
@@ -395,4 +397,47 @@ h1,
 .closing a[mat-flat-button] {
   color: #111;
   background: #fff;
+}
+
+// Public motion: keep the promise and values readable even without animation.
+@include motion.motion-keyframes;
+.promise-card, .value-card { @include motion.card-interaction; }
+.promise-mark, .value-card > span { transition: transform 320ms cubic-bezier(.2, .8, .2, 1); }
+.value-card > span { display: inline-block; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .about-hero > div .eyebrow { @include motion.entrance(20ms, 600ms); }
+
+
+  .promise-card { @include motion.entrance(200ms, 1050ms); }
+  .promise-mark { animation: bs-mark-in 950ms cubic-bezier(.16, 1, .3, 1) 380ms backwards; }
+  .promise-card .eyebrow { @include motion.entrance(350ms); }
+  .promise-card h2 { @include motion.entrance(450ms); }
+  .promise-card > p:last-child { @include motion.entrance(550ms); }
+
+  @supports (animation-timeline: view()) {
+    .values-section .section-heading, .value-card, .closing { @include motion.reveal; }
+    .value-card:nth-child(2) { animation-range-end: entry 95%; }
+    .value-card:nth-child(3) { animation-range-end: entry 100%; }
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .promise-card:hover, .value-card:hover { transform: translateY(-6px); border-color: #b6c7dc; box-shadow: 0 20px 40px #00000014; }
+  .promise-card:hover .promise-mark { transform: rotate(-7deg) scale(1.08); }
+  .value-card:hover > span { transform: translateX(4px); }
+}
+
+.about-hero > div > a:focus-visible, .closing:focus-within { animation: none; opacity: 1; translate: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .promise-card, .value-card, .promise-mark, .value-card > span { transition: none; }
+}
+
+/* Pointer-responsive depth; no competing route-level fade. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .promise-card:hover, .value-card:hover {
+    transform: perspective(900px) translateY(-7px)
+      rotateX(var(--motion-tilt-x, 0deg)) rotateY(var(--motion-tilt-y, 0deg));
+  }
 }

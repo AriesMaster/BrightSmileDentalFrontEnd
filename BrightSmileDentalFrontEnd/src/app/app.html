@@ -4,7 +4,7 @@
      ROOT APPLICATION LAYOUT
 ========================================== -->
 
-<div class="app-shell">
+<div class="app-shell" [class.route-pending]="!initialRouteReady()">
 
   <!-- ======================================
        SHARED NAVIGATION BAR
@@ -20,7 +20,7 @@
 
     <!-- Angular renders the active route here -->
 
-    <router-outlet></router-outlet>
+    <router-outlet (activate)="initialRouteReady.set(true)"></router-outlet>
 
   </main>
 

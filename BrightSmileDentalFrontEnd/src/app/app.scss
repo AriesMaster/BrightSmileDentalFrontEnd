@@ -159,3 +159,9 @@ app-footer {
   }
 
 }
+
+/* Reserve the viewport before the first router outlet activates. The shell
+ * must never flash header/footer around an empty, still-loading route. */
+.app-shell.route-pending app-navbar,
+.app-shell.route-pending app-footer { visibility: hidden; }
+.app-shell.route-pending .app-main { min-height: 100vh; min-height: 100dvh; }

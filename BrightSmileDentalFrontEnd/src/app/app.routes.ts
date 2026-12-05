@@ -1,5 +1,6 @@
 
 import { Routes } from '@angular/router';
+import { HomeComponent } from './features/home/home';
 
 import { authGuard } from './core/guards/auth.guard';
 import { roleGuard } from './core/guards/role.guard';
@@ -14,8 +15,8 @@ import { roleGuard } from './core/guards/role.guard';
  * - Patient appointment booking
  * - Shared authenticated profile management
  *
- * Components are lazy-loaded to reduce
- * the initial application bundle.
+ * Home is eagerly loaded to avoid a separate initial page chunk.
+ * Other components remain lazy-loaded.
  */
 export const routes: Routes = [
 
@@ -28,9 +29,7 @@ export const routes: Routes = [
     pathMatch: 'full',
     title: 'BrightSmile Dental | Home',
 
-    loadComponent: () =>
-      import('./features/home/home')
-        .then(m => m.HomeComponent)
+    component: HomeComponent
   },
 
   {

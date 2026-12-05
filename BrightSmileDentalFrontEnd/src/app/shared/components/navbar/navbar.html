@@ -47,23 +47,29 @@
         <div class="nav-links">
 
           <a
+            class="public-motion-link"
             routerLink="/"
             routerLinkActive="active"
+            ariaCurrentWhenActive="page"
             [routerLinkActiveOptions]="{ exact: true }"
           >
             Home
           </a>
 
           <a
+            class="public-motion-link"
             routerLink="/services"
             routerLinkActive="active"
+            ariaCurrentWhenActive="page"
           >
             Services
           </a>
 
           <a
+            class="public-motion-link"
             routerLink="/about"
             routerLinkActive="active"
+            ariaCurrentWhenActive="page"
           >
             About Us
           </a>
@@ -221,8 +227,10 @@
       <div class="mobile-nav-links">
 
         <a
-          routerLink="/"
+          class="public-motion-link"
+            routerLink="/"
           routerLinkActive="active"
+            ariaCurrentWhenActive="page"
           [routerLinkActiveOptions]="{ exact: true }"
           (click)="closeMobileMenu()"
         >
@@ -230,16 +238,20 @@
         </a>
 
         <a
-          routerLink="/services"
+          class="public-motion-link"
+            routerLink="/services"
           routerLinkActive="active"
+            ariaCurrentWhenActive="page"
           (click)="closeMobileMenu()"
         >
           Services
         </a>
 
         <a
-          routerLink="/about"
+          class="public-motion-link"
+            routerLink="/about"
           routerLinkActive="active"
+            ariaCurrentWhenActive="page"
           (click)="closeMobileMenu()"
         >
           About Us

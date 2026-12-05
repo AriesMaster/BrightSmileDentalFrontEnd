@@ -9,7 +9,7 @@ export function typewriterWords(text: string, accent = '') {
   let index = 0;
   return words.map((word, wordIndex) => ({
     accent: wordIndex >= accentStart,
-    letters: Array.from(word).map(letter => ({ letter, delay: 260 + 43 * index++ }))
+    letters: Array.from(word).map(letter => ({ letter, delay: 300 + 90 * index++ + 90 * wordIndex }))
   }));
 }
 
@@ -40,7 +40,7 @@ export function typewriterWords(text: string, accent = '') {
         background: currentColor;
         opacity: 0;
         pointer-events: none;
-        animation: type-caret 43ms step-end var(--type-delay);
+        animation: type-caret 90ms step-end var(--type-delay);
       }
     }
     @keyframes type-letter { from { opacity: 0; } to { opacity: 1; } }

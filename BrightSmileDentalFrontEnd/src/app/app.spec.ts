@@ -25,5 +25,9 @@ describe('App', () => {
     expect(fixture.nativeElement.querySelector('app-navbar')).toBeTruthy();
     expect(fixture.nativeElement.querySelector('main router-outlet')).toBeTruthy();
     expect(fixture.nativeElement.querySelector('app-footer')).toBeTruthy();
+    expect(fixture.nativeElement.querySelector('.app-shell.route-pending')).toBeTruthy();
+    fixture.componentInstance.initialRouteReady.set(true);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.app-shell.route-pending')).toBeNull();
   });
 });

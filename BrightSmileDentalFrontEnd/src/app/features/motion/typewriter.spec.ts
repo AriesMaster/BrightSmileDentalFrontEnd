@@ -6,7 +6,7 @@ describe('typewriterWords', () => {
     const result = typewriterWords('A better way');
     expect(result.map(w => w.letters.map(l => l.letter).join('')).join(' ')).toBe('A better way');
     expect(result.flatMap(w => w.letters.map(l => l.delay))).toEqual(
-      Array.from({ length: 10 }, (_, i) => 260 + 43 * i)
+      [300, 480, 570, 660, 750, 840, 930, 1110, 1200, 1290]
     );
   });
   it('accents only the matching final words', () => {

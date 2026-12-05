@@ -360,9 +360,8 @@ h1,
 
 @media (prefers-reduced-motion: no-preference) {
   .intro .eyebrow { @include motion.entrance(20ms, 600ms); }
-  .intro h1 { @include motion.entrance(110ms, 900ms); }
-  .intro .lead { @include motion.entrance(230ms); }
-  .intro > a { @include motion.entrance(350ms); }
+
+
 
   @supports (animation-timeline: view()) {
     .service-card, .closing { @include motion.reveal; }
@@ -392,11 +391,7 @@ h1,
   .service-card, .service-icon, .intro > a, .closing > a { transition: none; }
 }
 
-/* Second motion pass: route entry and pointer-responsive depth. */
-@keyframes bs-page-in { from { opacity: .76; } to { opacity: 1; } }
-@media (prefers-reduced-motion: no-preference) {
-  .info-page { animation: bs-page-in 420ms ease-out backwards; }
-}
+/* Pointer-responsive depth; no competing route-level fade. */
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .service-card:hover {
     transform: perspective(900px) translateY(-7px)

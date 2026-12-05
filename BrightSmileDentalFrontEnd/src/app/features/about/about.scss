@@ -434,3 +434,15 @@ h1,
 @media (prefers-reduced-motion: reduce) {
   .promise-card, .value-card, .promise-mark, .value-card > span { transition: none; }
 }
+
+/* Second motion pass: route entry and pointer-responsive depth. */
+@keyframes bs-page-in { from { opacity: .76; } to { opacity: 1; } }
+@media (prefers-reduced-motion: no-preference) {
+  .info-page { animation: bs-page-in 420ms ease-out backwards; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .promise-card:hover, .value-card:hover {
+    transform: perspective(900px) translateY(-7px)
+      rotateX(var(--motion-tilt-x, 0deg)) rotateY(var(--motion-tilt-y, 0deg));
+  }
+}

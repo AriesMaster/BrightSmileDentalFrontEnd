@@ -163,3 +163,25 @@
 @media (prefers-reduced-motion: reduce) {
   .primary-action:hover, .feature-card:hover, .feature-card:hover .feature-icon { transform: none; }
 }
+
+/* Second motion pass: route entry and pointer-responsive depth. */
+@keyframes bs-page-in { from { opacity: .76; } to { opacity: 1; } }
+@media (prefers-reduced-motion: no-preference) {
+  .home-shell { animation: bs-page-in 420ms ease-out backwards; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .feature-card:hover {
+    transform: perspective(900px) translateY(-7px)
+      rotateX(var(--motion-tilt-x, 0deg)) rotateY(var(--motion-tilt-y, 0deg));
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .motion-ring {
+    transform: translate(calc(-50% + var(--motion-shift-x, 0px)), calc(-50% + var(--motion-shift-y, 0px))) rotate(-12deg);
+    transition: transform 350ms cubic-bezier(.2, .8, .2, 1);
+  }
+  .motion-ring--inner {
+    transform: translate(calc(-50% - var(--motion-shift-x, 0px)), calc(-50% - var(--motion-shift-y, 0px))) rotate(15deg);
+  }
+}
